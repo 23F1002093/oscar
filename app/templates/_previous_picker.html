@@ -1,0 +1,6 @@
+{% if past_reports %}
+<select name="previous_meeting_id" aria-label="Use minutes from a previous meeting">
+  <option value="">Use minutes from a previous meeting…</option>
+  {% for mid, title, when in past_reports %}<option value="{{ mid }}">{{ when }} · {{ title }}</option>{% endfor %}
+</select>
+{% endif %}

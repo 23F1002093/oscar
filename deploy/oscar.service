@@ -1,0 +1,28 @@
+[Unit]
+Description=Oscar: show up without showing up (AI meeting assistant)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=oscar
+Group=oscar
+WorkingDirectory=/opt/oscar
+# Settings are read from /opt/oscar/.env by the app itself.
+# One worker only: live meetings are kept in memory.
+ExecStart=/opt/oscar/.venv/bin/python -m uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 1 \
+    --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+
+# Hardening: the app may only write its data and config folders.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/oscar/data /opt/oscar/config
+
+[Install]
+WantedBy=multi-user.target

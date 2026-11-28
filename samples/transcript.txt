@@ -1,0 +1,15 @@
+# Speaker: text   (replayed one line at a time by scripts/simulate.py)
+Priya: Okay let's start. Quick recap, we demoed event registration and the calendar sync last sprint.
+Arjun: Calendar sync had one bug with time zones but that's fixed now.
+Priya: Great. Next up is notifications. Naitik isn't here today, I see the assistant joined.
+Priya: Assistant, can you give us Naitik's update on the notifications service?
+Arjun: Nice. Is the 500 error for users without device tokens fixed?
+Priya: What's blocking iOS?
+Priya: Right, I still need to chase that, my bad.
+Meera: Moving on, I've shared the new onboarding screens in Figma, three screens with the new illustration style.
+Priya: Looks good. Naitik, could you also add the notification opt-in step to onboarding? Should be a small change, maybe a day.
+Arjun: For sprint 13, honestly I think we should push the release from 15 December to 22 December, we're not ready.
+Priya: Naitik, are you okay moving the release to the 22nd?
+Meera: Also, should we spend part of the budget on a paid illustration pack? It's about 15,000 rupees.
+Priya: Let's do a 20 minute sync on Thursday about the iOS blocker. Naitik can you join?
+Priya: Okay, that's everything. Thanks all.

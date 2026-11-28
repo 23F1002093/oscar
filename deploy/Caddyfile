@@ -1,0 +1,10 @@
+# Caddy gets and renews the HTTPS certificate automatically.
+# setup.sh replaces YOUR_DOMAIN with your real domain.
+YOUR_DOMAIN {
+	encode gzip
+	reverse_proxy 127.0.0.1:8000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

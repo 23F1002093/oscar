@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set active = "new" %}
+{% block title %}New meeting{% endblock %}
+{% block crumbs %}<div class="crumbs"><a href="/">Meetings</a> / New</div>{% endblock %}
+{% block heading %}New meeting{% endblock %}
+{% block subheading %}<p class="muted" style="margin:4px 0 0">Tip: <a href="/import/calendar">import from Google Calendar</a> to fill in the link, time, attendees and agenda for you.</p>{% endblock %}
+
+{% block content %}
+<form class="card" method="post" action="/meetings" enctype="multipart/form-data" style="max-width:820px">
+  <div class="card-body">
+    <div class="section-title">Meeting</div>
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" name="title" required placeholder="Sprint 13 planning">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="meeting_url">Meeting link</label>
+        <input id="meeting_url" name="meeting_url" type="url" placeholder="https://meet.google.com/…">
+        <span class="hint">Google Meet, Zoom or Teams</span>
+      </div>
+      <div class="field">
+        <label for="start_time">Start time</label>
+        <input id="start_time" type="datetime-local" name="start_time">
+        <span class="hint">Optional. The assistant joins at this time.</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="attendees">Attendees</label>
+      <input id="attendees" name="attendees" placeholder="Priya, Arjun, Meera">
+      <span class="hint">Comma separated</span>
+    </div>
+    {% set brief = none %}
+    {% include "_brief_fields.html" %}
+  </div>
+  <div class="form-foot">
+    <a class="btn ghost" href="/">Cancel</a>
+    <button class="btn" type="submit">Create meeting</button>
+  </div>
+</form>
+{% endblock %}

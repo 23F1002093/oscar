@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Oscar</title>
+  <link rel="icon" type="image/svg+xml" href="/static/oscar-logo.svg?v={{ asset_v('oscar-logo.svg') }}">
+  <link rel="stylesheet" href="/static/app.css?v={{ asset_v('app.css') }}">
+  <script src="/static/app.js?v={{ asset_v('app.js') }}"></script>
+</head>
+<body>
+<div class="login-wrap">
+  <form class="card login" method="post" action="/login">
+    <div class="card-body">
+      <div class="login-hero">
+        <img src="/static/oscar-logo.svg?v={{ asset_v('oscar-logo.svg') }}" alt="" width="56" height="56">
+        <div class="brand-name" style="font-size:22px;margin-top:10px">Oscar</div>
+        <div class="muted">Show up without showing up</div>
+      </div>
+      {% if error %}<div class="callout warn" style="margin-bottom:16px">{{ error }}</div>{% endif %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required autofocus>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Sign in</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

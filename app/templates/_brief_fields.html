@@ -1,0 +1,43 @@
+{# Shared brief fields for the "new meeting" and "edit brief" forms. `brief` may be none. #}
+<div class="section-title">What you want said</div>
+<div class="field">
+  <label for="agenda">Agenda</label>
+  <textarea id="agenda" name="agenda" placeholder="1. Sprint recap&#10;2. Release date&#10;3. Any other business">{{ brief.agenda if brief else "" }}</textarea>
+</div>
+<div class="field">
+  <label for="my_agenda_items">Your agenda items</label>
+  <span class="hint">One per line, written as in the agenda. The assistant gives your update when each comes up.</span>
+  <textarea id="my_agenda_items" class="short" name="my_agenda_items" placeholder="Release date">{{ brief.my_agenda_items|join("\n") if brief else "" }}</textarea>
+</div>
+<div class="field">
+  <label for="talking_points">Your talking points</label>
+  <span class="hint">The only facts the assistant will state for you. Be specific: dates, numbers, links.</span>
+  <textarea id="talking_points" name="talking_points" placeholder="I'm requesting a one-week extension of the beta because ...">{{ brief.talking_points if brief else "" }}</textarea>
+</div>
+
+<div class="section-title">Context</div>
+<div class="field">
+  <label for="previous_mom">Previous minutes</label>
+  <span class="hint">Pick an earlier meeting, paste, or upload a .txt / .md file.</span>
+  {% include "_previous_picker.html" %}
+  <textarea id="previous_mom" name="previous_mom">{{ brief.previous_mom if brief else "" }}</textarea>
+  <input type="file" name="previous_mom_file" accept=".txt,.md">
+</div>
+<div class="field">
+  <label for="background">Background</label>
+  <span class="hint">Notes, docs or pasted emails the assistant can answer from.</span>
+  <textarea id="background" name="background">{{ brief.background if brief else "" }}</textarea>
+  <input type="file" name="background_file" accept=".txt,.md">
+</div>
+<div class="field">
+  <label for="gmail_query">Add Gmail threads <span class="faint" style="font-weight:400">(optional)</span></label>
+  <span class="hint">A Gmail search, e.g. <span class="mono">subject:"Sprint 13" newer_than:14d</span></span>
+  <input id="gmail_query" name="gmail_query" placeholder='subject:"..." newer_than:14d'>
+</div>
+
+<div class="section-title">Rules</div>
+<div class="field">
+  <label for="rules_yaml">What the assistant may agree to</label>
+  <span class="hint">YAML with <span class="mono">allow</span> and <span class="mono">deny</span> lists. Deny always wins; anything else is sent to you on Discord.</span>
+  <textarea id="rules_yaml" class="code" name="rules_yaml">{{ rules_yaml }}</textarea>
+</div>

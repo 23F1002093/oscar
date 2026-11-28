@@ -1,0 +1,24 @@
+title: Sprint 12 Review — Campus Events App
+attendees: [Priya (PM), Arjun (Backend), Meera (Design), Naitik]
+my_agenda_items:
+  - Notifications service
+agenda: |
+  1. Sprint 12 demo recap (Priya)
+  2. Notifications service status (Naitik)
+  3. New onboarding designs (Meera)
+  4. Sprint 13 planning & release date (all)
+talking_points: |
+  Notifications service:
+  - Push notifications for Android are done and merged (PR #142).
+  - iOS push is blocked on the Apple developer account; Priya requested access on Monday.
+  - Email digests are 70% done; expected to be finished by Thursday.
+  - Load test: 2,000 notifications/minute with p95 latency 300 ms.
+previous_mom: |
+  Sprint 11 review:
+  - Decided to use Firebase Cloud Messaging for push.
+  - Action: Naitik to finish Android push (done).
+  - Action: Priya to get Apple developer account access.
+  - Release date for v1.0 fixed as 15 December.
+background: |
+  Email from Arjun (last week): the notifications API returns 500 when a user has no device token.
+  Naitik replied it's fixed in PR #145, pending review.

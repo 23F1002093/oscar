@@ -1,0 +1,14 @@
+# secrets and personal data: never commit
+.env
+data/
+config/*
+!config/rules.example.yaml
+
+# local environment / caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# private notes (server address, SSH details)
+*.local.md

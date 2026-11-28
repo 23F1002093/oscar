@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Oscar">
+  <title>Oscar</title>
+  <defs>
+    <linearGradient id="oscar-ring" x1="8" y1="58" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="oscar-spark" x1="39" y1="21" x2="57" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <!-- The "O": a seat at the table, open where Oscar sits in for you -->
+  <path d="M48.35 29.08 A19 19 0 1 1 34.92 15.65" fill="none" stroke="url(#oscar-ring)" stroke-width="9" stroke-linecap="round"/>
+  <!-- Presence: listening -->
+  <circle cx="30" cy="34" r="4.5" fill="url(#oscar-ring)"/>
+  <!-- The AI spark -->
+  <path d="M47 4 C47.9 10.6 49.4 12.1 56 13 C49.4 13.9 47.9 15.4 47 22 C46.1 15.4 44.6 13.9 38 13 C44.6 12.1 46.1 10.6 47 4 Z" fill="url(#oscar-spark)"/>
+  <circle cx="57" cy="24" r="2.2" fill="#22D3EE"/>
+</svg>

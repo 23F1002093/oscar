@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% set active = "meetings" %}
+{% block title %}{{ brief.title }}{% endblock %}
+{% block head %}{% if started %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block crumbs %}<div class="crumbs"><a href="/">Meetings</a> / {{ id }}</div>{% endblock %}
+{% block heading %}{{ brief.title }}{% endblock %}
+{% block subheading %}
+<div class="actions" style="margin-top:8px">
+  <span class="badge {{ status.key }}">{{ status.label }}</span>
+  {% if brief.start_time %}<span class="muted" style="font-size:13px">{{ brief.start_time.strftime("%a %d %b %Y, %H:%M") }}</span>{% endif %}
+</div>
+{% endblock %}
+{% block actions %}
+  {% if report %}
+    <a class="btn secondary" href="/meetings/{{ id }}/download/report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Full report</a>
+    <a class="btn" href="/meetings/{{ id }}/download/minutes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Minutes</a>
+  {% elif live %}
+    <form class="inline" method="post" action="/meetings/{{ id }}/end"
+          onsubmit="return confirm('End the meeting for the assistant and write the report now?')">
+      <button class="btn danger" type="submit">{{ "End & write report" if started else "Cancel assistant" }}</button></form>
+  {% elif status.key != "working" %}
+    <form class="inline" method="post" action="/meetings/{{ id }}/join">
+      <button class="btn" type="submit" {{ "disabled" if not brief.meeting_url }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Send assistant</button></form>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="stack">
+
+  {% if started %}
+  <div class="callout live"><strong>Live.</strong>&nbsp;The assistant is in the meeting. This page refreshes every 10 seconds.</div>
+  {% elif live %}
+  <div class="callout"><strong>Scheduled.</strong>&nbsp;The assistant joins {{ "at " ~ brief.start_time.strftime("%H:%M") if brief.start_time else "shortly" }}. Admit it from the lobby. You can still edit the brief until then.</div>
+  {% elif status.key == "working" %}
+  <div class="callout warn"><strong>Writing the report…</strong>&nbsp;Refresh in a minute.</div>
+  {% elif not brief.meeting_url and not report %}
+  <div class="callout warn">This meeting has no link yet, so the assistant can't join. Add a Meet, Zoom or Teams link to the calendar event.</div>
+  {% endif %}
+
+  <div class="grid-2">
+    {# ---------- Left: report, or the brief form ---------- #}
+    <div class="stack">
+      {% if report %}
+      <div class="card" data-tabs>
+        <div class="tabs">
+          <button class="tab active" data-tab="minutes" type="button">Minutes</button>
+          <button class="tab" data-tab="brief" type="button">Your brief</button>
+          <button class="tab" data-tab="email" type="button">Email draft</button>
+          {% if transcript %}<button class="tab" data-tab="transcript" type="button">Transcript</button>{% endif %}
+        </div>
+        <div class="card-body">
+          <div class="tab-panel active prose" data-panel="minutes">{{ report.minutes | safe }}</div>
+          <div class="tab-panel prose" data-panel="brief">{{ report.personal | safe }}</div>
+          <div class="tab-panel prose" data-panel="email">{{ report.email | safe }}</div>
+          {% if transcript %}<div class="tab-panel prose transcript" data-panel="transcript">{{ transcript | safe }}</div>{% endif %}
+        </div>
+      </div>
+
+      {% elif editable %}
+      <form class="card" method="post" action="/meetings/{{ id }}/edit" enctype="multipart/form-data">
+        <div class="card-head"><div><h2>Brief</h2><p class="muted">What the assistant knows and may say. Save before it joins.</p></div></div>
+        <div class="card-body">{% include "_brief_fields.html" %}</div>
+        <div class="form-foot"><button class="btn" type="submit">Save brief</button></div>
+      </form>
+
+      {% else %}
+      <div class="card">
+        <div class="card-head"><h2>Brief</h2></div>
+        <div class="card-body prose">
+          <h3>Your talking points</h3><p style="white-space:pre-wrap">{{ brief.talking_points or "—" }}</p>
+          <h3>Agenda</h3><p style="white-space:pre-wrap">{{ brief.agenda or "—" }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {# ---------- Right: details + live log ---------- #}
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2>Details</h2></div>
+        <div class="card-body">
+          <dl class="kv">
+            <dt>Link</dt><dd>{% if brief.meeting_url %}<a href="{{ brief.meeting_url }}" target="_blank" rel="noopener">{{ brief.meeting_url }}</a>{% else %}<span class="faint">none</span>{% endif %}</dd>
+            <dt>Attendees</dt><dd>{{ brief.attendees|join(", ") or "—" }}</dd>
+            <dt>Your items</dt><dd>{{ brief.my_agenda_items|join(", ") or "—" }}</dd>
+            <dt>May agree to</dt><dd>{% for r in brief.rules.allow %}<span class="chip allow" title="{{ r.text }}">{{ r.id }}</span>{% else %}<span class="faint">nothing</span>{% endfor %}</dd>
+            <dt>Never agrees to</dt><dd>{% for r in brief.rules.deny %}<span class="chip deny" title="{{ r.text }}">{{ r.id }}</span>{% else %}<span class="faint">—</span>{% endfor %}</dd>
+          </dl>
+        </div>
+      </div>
+
+      {% if timeline %}
+      <div class="card">
+        <div class="card-head"><div><h2>Meeting log</h2><p class="muted">What was said, and what the assistant did</p></div></div>
+        <ul class="timeline" data-autoscroll>
+          {% for t in timeline %}
+          <li><span class="time">{{ t.time }}</span>
+            <div>{% if t.kind == "said" %}<span class="who">{{ t.who }}</span> {{ t.text }}
+            {% else %}<span class="kind k-{{ t.kind }}">{{ t.label }}</span><span class="{{ 'reason' if t.kind in ('reply', 'escalate') else '' }}">{{ t.text }}</span>{% endif %}</div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

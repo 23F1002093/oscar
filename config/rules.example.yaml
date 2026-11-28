@@ -1,0 +1,16 @@
+# Copy to config/rules.yaml and edit. These are the defaults for new meetings;
+# you can change them per meeting in the web form.
+allow:
+  - id: share-status
+    text: "OK to share anything written in my talking points."
+  - id: small-tasks
+    text: "OK to accept small tasks I can finish within 2 working days."
+  - id: schedule-sync
+    text: "OK to agree to a follow-up call of 30 minutes or less, later this week."
+deny:
+  - id: no-deadline-moves
+    text: "Never agree to move a deadline or a release date."
+  - id: no-budget
+    text: "Never agree to budget, pricing, purchases or headcount changes."
+  - id: no-blame
+    text: "Never speak about other people's performance or assign blame."

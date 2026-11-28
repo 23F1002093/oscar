@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set active = "meetings" %}
+{% block title %}Meetings{% endblock %}
+{% block heading %}Meetings{% endblock %}
+{% block subheading %}<p class="muted" style="margin:4px 0 0">Oscar joins your meetings for {{ app_status().user_name }}, answers from your notes, and checks with you before agreeing to anything.</p>{% endblock %}
+{% block actions %}
+  <a class="btn secondary" href="/import/calendar">Import from Calendar</a>
+  <a class="btn" href="/meetings/new">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+{% endblock %}
+
+{% block content %}
+<div class="stats">
+  <div class="card stat"><div class="stat-label">All meetings</div><div class="stat-value">{{ counts.total }}</div></div>
+  <div class="card stat"><div class="stat-label">Scheduled</div><div class="stat-value">{{ counts.scheduled }}</div></div>
+  <div class="card stat"><div class="stat-label">Live now</div><div class="stat-value">{{ counts.live }}</div></div>
+  <div class="card stat"><div class="stat-label">Reports ready</div><div class="stat-value">{{ counts.done }}</div></div>
+</div>
+
+<div class="card">
+  {% if rows %}
+  <table class="table">
+    <thead><tr><th>Meeting</th><th>Status</th><th class="hide-sm">Attendees</th><th class="right">&nbsp;</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a class="title" href="/meetings/{{ r.id }}">{{ r.title }}</a><div class="sub">{{ r.when }}</div></td>
+        <td><span class="badge {{ r.status_key }}">{{ r.status_label }}</span></td>
+        <td class="hide-sm muted">{{ r.attendees or "—" }}</td>
+        <td class="right nowrap">
+          {% if r.has_report %}<a class="btn ghost sm" href="/meetings/{{ r.id }}/download/minutes" title="Download minutes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Minutes</a>{% endif %}
+          <a class="btn secondary sm" href="/meetings/{{ r.id }}">Open</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+    <h3>No meetings yet</h3>
+    <p class="muted">Import one from Google Calendar or create it by hand.</p>
+    <div class="actions" style="justify-content:center;margin-top:14px">
+      <a class="btn secondary" href="/import/calendar">Import from Calendar</a>
+      <a class="btn" href="/meetings/new">New meeting</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
